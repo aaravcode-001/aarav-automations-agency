@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06050a" />
-  <title>Aarav Automations — AI &amp; n8n Workflow Automation Agency</title>
-  <meta name="description" content="Aarav Automations builds production AI and n8n workflow automations for B2B companies: instant WhatsApp &amp; CRM lead capture, AI qualification, and ops pipelines." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306050a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='none' stroke='%23c084fc' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-weight='800' font-size='28' fill='%23f6f4fa' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+  <title>Aarav Automations — Interactive 3D AI &amp; n8n Agency</title>
+  <meta name="description" content="Aarav Automations builds production AI and n8n workflow systems for B2B companies: instant WhatsApp &amp; CRM lead routing, AI qualification, ops pipelines, and live reporting." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306050a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='none' stroke='%23c084fc' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-weight='800' font-size='29' fill='%23f6f4fa' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.0" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3.2" />
 </head>
 <body>
-  <!-- Persistent Atmospheric AR Layer -->
+  <!-- Persistent Atmospheric AR Backdrop -->
   <canvas id="ar-bg-canvas" aria-hidden="true"></canvas>
   <div class="ar-vignette" aria-hidden="true"></div>
   <div class="ambient-lighting-layer" aria-hidden="true">
@@ -22,27 +22,30 @@
     <div class="orb orb--a"></div>
     <div class="orb orb--b"></div>
   </div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div id="cursor-aura" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Fixed Header -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
       <a href="#hero" class="brand" aria-label="Aarav Automations Home">
-        <span class="brand-main">AARAV</span>
+        <span>AARAV</span>
         <span class="brand-bar" aria-hidden="true"></span>
         <span class="brand-sub">AUTOMATIONS</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#standard">Standard</a>
-        <a href="#workflows">Workflows</a>
-        <a href="#socials">Socials</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#workflows">Systems</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#card-forge">Key Forge</a>
+        <a href="#roi">ROI &amp; Plans</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="pill-btn" id="musicToggle" aria-pressed="false" aria-label="Toggle ambient audio">
+        <button type="button" class="pill-btn" id="musicToggle" aria-pressed="false" aria-label="Toggle ambient hall-reverb audio">
           <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="pill-label">Audio</span>
         </button>
@@ -53,18 +56,36 @@
             <span class="pill-label">AR Scene</span>
           </button>
           <div class="ar-drawer" id="arDrawer" hidden>
-            <p class="ar-drawer-title">Live AR Backdrop</p>
-            <button type="button" class="ar-opt is-active" data-scene="rubik">Kinetic Rubik</button>
-            <button type="button" class="ar-opt" data-scene="matrix">Iron Matrix</button>
-            <button type="button" class="ar-opt" data-scene="hologram">AR Hologram</button>
-            <button type="button" class="ar-opt" data-scene="vortex">Prism Vortex</button>
-            <div class="ar-drawer-foot">
+            <p class="ar-drawer-title">Live WebGL 3D Scene</p>
+            <button type="button" class="ar-opt is-active" data-scene="rubik">Kinetic Rubik <small>3×3×3</small></button>
+            <button type="button" class="ar-opt" data-scene="matrix">Iron Matrix <small>Gyro</small></button>
+            <button type="button" class="ar-opt" data-scene="hologram">AR Hologram <small>Scan</small></button>
+            <button type="button" class="ar-opt" data-scene="vortex">Prism Vortex <small>Tunnel</small></button>
+
+            <div class="ar-drawer-section">
+              <p class="ar-drawer-title">Cube Finish</p>
+              <div class="ar-row-2">
+                <button type="button" class="finish-opt is-active" data-finish="silver-white">Silver &amp; White</button>
+                <button type="button" class="finish-opt" data-finish="obsidian">Obsidian</button>
+              </div>
+            </div>
+
+            <div class="ar-drawer-section">
+              <p class="ar-drawer-title">Playback &amp; Audio</p>
               <button type="button" class="ar-mini" id="arPauseBtn">Pause Motion</button>
+              <div class="ar-row-2">
+                <button type="button" class="ar-mini" id="arMusicBtn">Music: Off</button>
+                <button type="button" class="ar-mini" id="arSfxBtn">SFX: On</button>
+              </div>
+              <label class="ar-vol-label">
+                <span>VOL</span>
+                <input type="range" id="arVolumeSlider" min="0" max="1" step="0.05" value="0.55" aria-label="Audio volume" />
+              </label>
             </div>
           </div>
         </div>
 
-        <a href="#contact" class="btn btn--primary btn--sm">Book Audit</a>
+        <button type="button" class="btn btn--primary btn--sm" data-open-audit>Book Audit</button>
 
         <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
           <span></span><span></span><span></span>
@@ -74,28 +95,29 @@
 
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <a href="#standard">Standard</a>
-      <a href="#workflows">Workflows</a>
-      <a href="#socials">Socials</a>
+      <a href="#workflows">Systems &amp; Simulator</a>
+      <a href="#gallery">Visual Gallery</a>
+      <a href="#card-forge">3D Key Forge</a>
+      <a href="#roi">ROI Calculator</a>
       <a href="#pricing">Pricing</a>
-      <a href="#contact" class="btn btn--primary btn--full">Book Free Audit</a>
+      <a href="#contact">Socials &amp; Contact</a>
+      <button type="button" class="btn btn--primary btn--full" data-open-audit>Book Free Workflow Audit</button>
     </div>
   </header>
 
   <main>
-    <!-- Hero (5/7 split) -->
+    <!-- HERO (5/7 Split) -->
     <section id="hero" class="hero container">
       <div class="hero-copy">
         <p class="eyebrow">AI &amp; n8n Automation · Global B2B</p>
-        <h1 class="hero__title">
-          AARAV<br /><span class="accent-word">AUTOMATIONS</span>
-        </h1>
+        <h1 class="hero__title">AARAV<br /><span class="accent-word">AUTOMATIONS</span></h1>
         <p class="hero-sub">
-          Production-grade <strong>n8n &amp; AI workflows</strong> that capture leads in seconds, qualify prospects automatically, and connect WhatsApp, CRM, Email, and Sheets—running 24/7 with zero manual copy-paste.
+          Production <strong>n8n &amp; AI workflow systems</strong> that capture leads in seconds, qualify prospects automatically, and connect WhatsApp, CRM, Email, and Sheets—running 24/7 with zero manual copy-paste.
         </p>
 
         <div class="hero-cta-row">
-          <a href="#contact" class="btn btn--primary magnetic">Book Free Workflow Audit</a>
-          <a href="#workflows" class="btn btn--secondary magnetic">Explore Systems</a>
+          <button type="button" class="btn btn--primary magnetic" data-open-audit>Book Free Audit</button>
+          <a href="#workflows" class="btn btn--secondary magnetic">Run Live Demo</a>
         </div>
 
         <div class="lighting-bar" role="group" aria-label="Lighting mood">
@@ -106,58 +128,132 @@
         </div>
       </div>
 
-      <div class="hero-stage" id="heroStage">
-        <div class="stage-hud">
-          <span><i class="live-dot"></i> WEBGL 1.0 · PBR</span>
-          <span>DRAG 360°</span>
+      <div class="hero-stage">
+        <div class="hero-canvas-wrap">
+          <div class="stage-hud">
+            <span><i class="live-dot"></i> WEBGL 1.0 · PBR/ACES</span>
+            <span>DRAG 360° · CLICK TO SURGE</span>
+          </div>
+          <canvas id="hero-3d-canvas" aria-label="Interactive 3D neural automation core"></canvas>
         </div>
-        <canvas id="hero-3d-canvas" aria-label="Interactive 3D automation core sculpture"></canvas>
+
+        <div class="preset-bar" role="group" aria-label="3D Core Presets">
+          <button type="button" class="preset-btn is-active" data-preset="lead">Lead Engine</button>
+          <button type="button" class="preset-btn" data-preset="agent">AI Agent Core</button>
+          <button type="button" class="preset-btn" data-preset="mesh">Pipeline Mesh</button>
+          <button type="button" class="preset-btn" data-preset="explode">Explode View</button>
+        </div>
+
         <div class="telemetry-strip">
-          <div><small>LATENCY</small><strong>&lt; 60s</strong></div>
-          <div><small>UPTIME</small><strong>99.9%</strong></div>
-          <div><small>STACK</small><strong>n8n + AI</strong></div>
+          <div><small>ACTIVE MODE</small><strong id="heroHudPreset">LEAD ENGINE</strong></div>
+          <div><small>ROTATION</small><strong id="heroHudAngle">0°</strong></div>
+          <div><small>REPLY SLA</small><strong>&lt; 60s</strong></div>
+          <div><small>ENGINE</small><strong>n8n + AI</strong></div>
         </div>
       </div>
     </section>
 
-    <!-- 01 / The Standard -->
+    <!-- 01 / THE STANDARD + 3D SPECIMEN CARD -->
     <section id="standard" class="section container">
-      <div class="split-grid">
-        <div class="reveal">
+      <div class="split-5-7">
+        <div class="col-5" data-reveal>
+          <div class="panel specimen-card tilt-card">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="stage-hud" style="position:relative; margin-bottom:0.5rem;">
+              <span><i class="live-dot"></i> SPECIMEN 01</span>
+              <span>DRAG TO ROTATE</span>
+            </div>
+            <canvas id="specimen-3d-canvas" aria-label="Interactive 3D ceramic automation monolith"></canvas>
+            <img id="specimenFallback" class="specimen-fallback" src="assets/gallery-ai-agent.jpg" alt="Ceramic neural automation core sculpture" hidden width="1280" height="720" />
+            <div class="specimen-foot">
+              <span>CERAMIC · BRUSHED CHROME</span>
+              <span>PBR ACES</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-7" data-reveal>
           <p class="eyebrow">01 / The Standard</p>
           <h2 class="section-heading">Built for reliability, not fragile demos.</h2>
           <p class="section-subcopy">
-            Most businesses lose leads to slow follow-ups and messy handoffs. Every system I ship includes webhook validation, error queues, clear documentation, and a low-risk paid pilot before full rollout.
+            Most agencies sell flashy prototypes that break the moment real traffic hits. Every system shipped by <strong>Aarav Automations</strong> includes schema validation, retry &amp; error queues, full documentation, and a low-risk fixed-scope pilot before full production rollout.
           </p>
-        </div>
 
-        <div class="metrics-grid reveal">
-          <div class="panel metric-card tilt-card">
-            <span class="metric-num">&lt; 60s</span>
-            <span class="metric-label">Avg. Lead Reply Speed</span>
-          </div>
-          <div class="panel metric-card tilt-card">
-            <span class="metric-num">14 Days</span>
-            <span class="metric-label">Fixed-Scope Paid Pilot</span>
-          </div>
-          <div class="panel metric-card tilt-card">
-            <span class="metric-num">24/7</span>
-            <span class="metric-label">Automated Ops Execution</span>
-          </div>
-          <div class="panel metric-card tilt-card">
-            <span class="metric-num">100%</span>
-            <span class="metric-label">Client-Owned Workflows</span>
+          <div class="metrics-grid">
+            <div class="panel metric-card tilt-card">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <span class="metric-num">&lt; 60s</span>
+              <span class="metric-label">Avg. Lead Reply Speed</span>
+            </div>
+            <div class="panel metric-card tilt-card">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <span class="metric-num">14 Days</span>
+              <span class="metric-label">Fixed-Scope Paid Pilot</span>
+            </div>
+            <div class="panel metric-card tilt-card">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <span class="metric-num">99.9%</span>
+              <span class="metric-label">Uptime Error-Queue SLA</span>
+            </div>
+            <div class="panel metric-card tilt-card">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <span class="metric-num">100%</span>
+              <span class="metric-label">Client-Owned Code &amp; JSON</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 / Interactive Workflow Explorer -->
+    <!-- 02 / INTERACTIVE ISOMETRIC MAP + LIVE WORKFLOW SIMULATOR -->
     <section id="workflows" class="section section--surface">
       <div class="container">
-        <p class="eyebrow">02 / Workflow Explorer</p>
-        <h2 class="section-heading">Systems You Can Deploy</h2>
-        <p class="section-subcopy">Click any system below to inspect what it automates, what tools it connects, and the exact outcome it delivers.</p>
+        <p class="eyebrow">02 / Architecture &amp; Simulator</p>
+        <h2 class="section-heading">Explore &amp; Run Live Systems</h2>
+        <p class="section-subcopy">Click any node on the isometric blueprint or switch tabs below, then hit <strong>Run Live Simulation</strong> to watch a realistic execution trace and inspect the live JSON payload.</p>
+
+        <!-- Isometric Architecture Blueprint -->
+        <div class="panel iso-map-panel" data-reveal>
+          <div class="iso-map-head">
+            <span><i class="live-dot"></i> Interactive Automation Blueprint</span>
+            <span>Click a glowing module to inspect</span>
+          </div>
+          <svg class="iso-svg" viewBox="0 0 960 220" role="img" aria-label="Interactive isometric automation architecture map">
+            <!-- Flowing data lines -->
+            <path class="iso-flow-line" d="M 160 110 C 235 60, 295 60, 370 110" />
+            <path class="iso-flow-line" d="M 370 110 C 445 160, 505 160, 580 110" />
+            <path class="iso-flow-line" d="M 580 110 C 655 60, 715 60, 790 110" />
+
+            <!-- Hotspot 1 -->
+            <g class="iso-hotspot is-active" data-tab="lead" transform="translate(160,110)">
+              <circle class="hs-pulse" r="8" />
+              <polygon class="hs-plate" points="0,-38 76,0 0,38 -76,0" />
+              <text text-anchor="middle" y="-4" fill="#f6f4fa" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">01 · LEAD</text>
+              <text text-anchor="middle" y="13" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="10">WHATSAPP / CRM</text>
+            </g>
+            <!-- Hotspot 2 -->
+            <g class="iso-hotspot" data-tab="ai" transform="translate(370,110)">
+              <circle class="hs-pulse" r="8" />
+              <polygon class="hs-plate" points="0,-38 76,0 0,38 -76,0" />
+              <text text-anchor="middle" y="-4" fill="#f6f4fa" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">02 · AI AGENT</text>
+              <text text-anchor="middle" y="13" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="10">SCORE &amp; BOOK</text>
+            </g>
+            <!-- Hotspot 3 -->
+            <g class="iso-hotspot" data-tab="ops" transform="translate(580,110)">
+              <circle class="hs-pulse" r="8" />
+              <polygon class="hs-plate" points="0,-38 76,0 0,38 -76,0" />
+              <text text-anchor="middle" y="-4" fill="#f6f4fa" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">03 · OPS</text>
+              <text text-anchor="middle" y="13" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="10">PDF &amp; ERP</text>
+            </g>
+            <!-- Hotspot 4 -->
+            <g class="iso-hotspot" data-tab="reports" transform="translate(790,110)">
+              <circle class="hs-pulse" r="8" />
+              <polygon class="hs-plate" points="0,-38 76,0 0,38 -76,0" />
+              <text text-anchor="middle" y="-4" fill="#f6f4fa" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">04 · DIGEST</text>
+              <text text-anchor="middle" y="13" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="10">KPI ALERTS</text>
+            </g>
+          </svg>
+        </div>
 
         <div class="tabs-bar" role="tablist" aria-label="Workflow systems">
           <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="lead">Lead → WhatsApp</button>
@@ -166,8 +262,8 @@
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="reports">Auto Reporting</button>
         </div>
 
-        <div class="panel workflow-stage reveal" id="workflowStage">
-          <div class="wf-info">
+        <div class="panel workflow-stage" data-reveal>
+          <div>
             <span class="tag" id="wfTag">Lead Automation</span>
             <h3 id="wfTitle">Instant Website → WhatsApp &amp; CRM</h3>
             <p id="wfDesc">Every form inquiry hits an n8n webhook, logs cleanly to Google Sheets or your CRM, alerts you instantly on WhatsApp &amp; Email, and sends the prospect a personalized booking link within seconds.</p>
@@ -176,160 +272,321 @@
               <li>Instant WhatsApp Business &amp; Gmail auto-reply</li>
               <li>Zero lost leads with retry &amp; error notifications</li>
             </ul>
-            <a href="#contact" class="btn-link">Request this workflow <span>→</span></a>
+            <div class="sim-controls">
+              <button type="button" class="btn btn--primary" id="runSimBtn">▶ Run Live Simulation</button>
+              <button type="button" class="btn btn--secondary" id="toggleJsonBtn" aria-expanded="false">Inspect JSON</button>
+              <button type="button" class="btn-link" data-open-audit>Request this build <span>→</span></button>
+            </div>
           </div>
-          <div class="wf-nodes" id="wfNodes" aria-label="Workflow flow diagram">
-            <div class="node-pill"><span>01</span> Web Form</div>
-            <div class="node-arrow">↓</div>
-            <div class="node-pill node-pill--accent"><span>02</span> n8n Webhook</div>
-            <div class="node-arrow">↓</div>
-            <div class="node-pill"><span>03</span> CRM / Sheets</div>
-            <div class="node-arrow">↓</div>
-            <div class="node-pill"><span>04</span> WhatsApp + Email</div>
+
+          <div class="wf-sim-col">
+            <div class="wf-nodes" id="wfNodes" aria-live="polite"></div>
+            <pre class="json-inspector" id="jsonInspector" hidden></pre>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 / Socials Hub -->
-    <section id="socials" class="section container">
-      <p class="eyebrow">03 / Connect Everywhere</p>
-      <h2 class="section-heading">Follow &amp; Message Directly</h2>
-      <p class="section-subcopy">Watch real n8n teardowns, check daily build logs, or reach out directly on your preferred platform.</p>
+    <!-- 02B / STUDIO GALLERY & LIGHTBOX -->
+    <section id="gallery" class="section container">
+      <p class="eyebrow">02B / Visual Studio</p>
+      <h2 class="section-heading">Crafted Automation Architecture</h2>
+      <p class="section-subcopy">Click any frame to open the fullscreen inspector and explore specifications or request a similar build.</p>
 
-      <div class="social-grid reveal">
-        <a class="panel social-card tilt-card" data-social="whatsapp" href="https://wa.me/919296161869" target="_blank" rel="noopener noreferrer">
-          <span class="social-icon">💬</span>
-          <div>
-            <strong>WhatsApp Business</strong>
-            <span class="social-handle">+91 92961 61869</span>
+      <div class="filter-bar" role="group" aria-label="Gallery filter">
+        <button type="button" class="filter-btn is-active" data-filter="all">All Systems</button>
+        <button type="button" class="filter-btn" data-filter="leads">Lead Systems</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI Agents</button>
+        <button type="button" class="filter-btn" data-filter="ops">Ops Pipelines</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <button type="button" class="panel gallery-card tilt-card" data-category="leads" data-index="0">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="gallery-media">
+            <img src="assets/gallery-lead-engine.jpg" alt="Kinetic Lead Routing Conduit" width="1280" height="720" loading="lazy" />
+            <span class="gallery-badge">Lead Systems</span>
           </div>
-        </a>
-        <a class="panel social-card tilt-card" data-social="linkedin" href="https://www.linkedin.com/in/aarav-fintech-892055457" target="_blank" rel="noopener noreferrer">
-          <span class="social-icon">in</span>
-          <div>
-            <strong>LinkedIn</strong>
-            <span class="social-handle">aarav-fintech</span>
+          <div class="gallery-body">
+            <h3>Sub-60s Lead Routing Conduit</h3>
+            <p>Web form → webhook → CRM enrichment → instant WhatsApp Business reply with zero dropped leads.</p>
           </div>
-        </a>
-        <a class="panel social-card tilt-card" data-social="youtube" href="https://www.youtube.com/@AaravFintech" target="_blank" rel="noopener noreferrer">
-          <span class="social-icon">▶</span>
-          <div>
-            <strong>YouTube</strong>
-            <span class="social-handle">@AaravFintech</span>
+        </button>
+
+        <button type="button" class="panel gallery-card tilt-card" data-category="ai" data-index="1">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="gallery-media">
+            <img src="assets/gallery-ai-agent.jpg" alt="Autonomous AI Qualification Core" width="1280" height="720" loading="lazy" />
+            <span class="gallery-badge">AI Agents</span>
           </div>
-        </a>
-        <a class="panel social-card tilt-card" data-social="instagram" href="https://instagram.com/aarav_b2b.growth" target="_blank" rel="noopener noreferrer">
-          <span class="social-icon">◎</span>
-          <div>
-            <strong>Instagram</strong>
-            <span class="social-handle">@aarav_b2b.growth</span>
+          <div class="gallery-body">
+            <h3>AI Qualification &amp; Booking Core</h3>
+            <p>Structured schema extraction scores inbound inquiries and books qualified calls directly onto Google Meet.</p>
           </div>
-        </a>
-        <a class="panel social-card tilt-card" data-social="email" href="mailto:aaravfintech@gmail.com">
-          <span class="social-icon">✉</span>
-          <div>
-            <strong>Email</strong>
-            <span class="social-handle">aaravfintech@gmail.com</span>
+        </button>
+
+        <button type="button" class="panel gallery-card tilt-card" data-category="ops" data-index="2">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="gallery-media">
+            <img src="assets/gallery-ops-pipeline.jpg" alt="Modular Document and ERP Pipeline" width="1280" height="720" loading="lazy" />
+            <span class="gallery-badge">Ops Pipelines</span>
           </div>
-        </a>
-        <a class="panel social-card tilt-card" data-social="github" href="https://github.com/aaravcode-001" target="_blank" rel="noopener noreferrer">
-          <span class="social-icon">&lt;/&gt;</span>
-          <div>
-            <strong>GitHub</strong>
-            <span class="social-handle">@aaravcode-001</span>
+          <div class="gallery-body">
+            <h3>Deterministic Ops &amp; Invoice Pipeline</h3>
+            <p>Automated PDF parsing, cross-field math checks, and clean ERP/Sheets writes with human exception queues.</p>
           </div>
-        </a>
+        </button>
+
+        <button type="button" class="panel gallery-card tilt-card" data-category="ops" data-index="3">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="gallery-media">
+            <img src="assets/gallery-command-center.jpg" alt="Executive Automation Command Center" width="1280" height="720" loading="lazy" />
+            <span class="gallery-badge">Command Suite</span>
+          </div>
+          <div class="gallery-body">
+            <h3>Executive Automation Command Suite</h3>
+            <p>Centralized SLA monitoring, daily KPI WhatsApp digests, and real-time error alerts for B2B operators.</p>
+          </div>
+        </button>
       </div>
     </section>
 
-    <!-- 04 / Offer Ladder -->
+    <!-- 03 / INTERACTIVE 3D HOLOGRAPHIC METAL AUDIT KEY FORGE -->
+    <section id="card-forge" class="section section--surface">
+      <div class="container split-5-7">
+        <div class="col-5 forge-controls" data-reveal>
+          <p class="eyebrow">03 / Holographic Key Forge</p>
+          <h2 class="section-heading">Mint Your Audit Pass</h2>
+          <p class="section-subcopy">Preview your custom metallic client pass live in 3D, pick a finish, flip it to inspect the generated QR matrix, then claim your free workflow audit.</p>
+
+          <div class="form-row">
+            <label class="field">
+              Your Name
+              <input type="text" id="forgeName" value="AARAV FOUNDER" maxlength="26" />
+            </label>
+            <label class="field">
+              Company
+              <input type="text" id="forgeCompany" value="ACME B2B" maxlength="26" />
+            </label>
+          </div>
+
+          <label class="field">
+            Pass Tier
+            <select id="forgeTier">
+              <option value="PILOT KEY">Pilot Key (7–14 Days)</option>
+              <option value="PRODUCTION CORE">Production Core Build</option>
+              <option value="ENTERPRISE PARTNER">Enterprise Partner SLA</option>
+            </select>
+          </label>
+
+          <div>
+            <span style="display:block; font-size:0.84rem; color:var(--ink-secondary); margin-bottom:0.4rem;">Metal Finish</span>
+            <div class="finish-pills">
+              <button type="button" class="metal-btn is-active" data-metal="obsidian-chrome">Obsidian Chrome</button>
+              <button type="button" class="metal-btn" data-metal="brushed-titanium">Brushed Titanium</button>
+              <button type="button" class="metal-btn" data-metal="violet-carbon">Violet Carbon</button>
+            </div>
+          </div>
+
+          <div class="sim-controls" style="margin-top:0.5rem;">
+            <button type="button" class="btn btn--secondary" id="flipCardBtn">Flip Front / Back</button>
+            <button type="button" class="btn btn--primary magnetic" id="claimPassBtn">Claim Audit Pass</button>
+          </div>
+        </div>
+
+        <div class="col-7 card-forge-stage" data-reveal>
+          <div class="nfc-orbit" aria-hidden="true"></div>
+          <div class="holo-card-wrap" id="holoCardWrap" data-metal="obsidian-chrome">
+            <div class="holo-card">
+              <div class="holo-face holo-front">
+                <div class="holo-sheen" id="holoSheen" aria-hidden="true"></div>
+                <div class="holo-top">
+                  <span class="holo-brand">AARAV<span style="color:var(--violet-electric);">.</span>AI</span>
+                  <span class="holo-tier" id="cardTier">PILOT KEY</span>
+                </div>
+                <div class="holo-chip" aria-hidden="true"></div>
+                <div class="holo-bottom">
+                  <div>
+                    <span class="holo-name" id="cardName">AARAV FOUNDER</span>
+                    <span class="holo-company" id="cardCompany">ACME B2B</span>
+                  </div>
+                  <span class="holo-id" id="cardId">ARV-4821</span>
+                </div>
+              </div>
+              <div class="holo-face holo-back">
+                <div class="holo-sheen" aria-hidden="true"></div>
+                <div class="holo-qr-box" id="cardQrBox" aria-label="Generated pass QR code"></div>
+                <span class="holo-id" id="cardIdBack">ARV-4821</span>
+                <p style="font:400 0.72rem var(--font-mono); color:var(--ink-muted);">AARAV AUTOMATIONS · VERIFIED AUDIT PASS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03B / INTERACTIVE B2B ROI CALCULATOR -->
+    <section id="roi" class="section container">
+      <p class="eyebrow">03B / ROI Calculator</p>
+      <h2 class="section-heading">Quantify Your Manual Drag</h2>
+      <p class="section-subcopy">Adjust the sliders to estimate how much time and payroll your team reclaims by automating repetitive lead &amp; operations workflows.</p>
+
+      <div class="panel roi-panel" style="margin-top:1.75rem;" data-reveal>
+        <div class="slider-group">
+          <div class="slider-item">
+            <label for="roiTeam">Team Members Doing Manual Tasks <strong id="roiTeamVal">4</strong></label>
+            <input type="range" id="roiTeam" min="1" max="30" value="4" />
+          </div>
+          <div class="slider-item">
+            <label for="roiHours">Manual Hours / Week (per person) <strong id="roiHoursVal">8 hrs</strong></label>
+            <input type="range" id="roiHours" min="2" max="30" value="8" />
+          </div>
+          <div class="slider-item">
+            <label for="roiRate">Loaded Hourly Cost (USD) <strong id="roiRateVal">$35/hr</strong></label>
+            <input type="range" id="roiRate" min="10" max="150" step="5" value="35" />
+          </div>
+          <div class="slider-item">
+            <label for="roiLeads">Monthly Inbound Leads <strong id="roiLeadsVal">180</strong></label>
+            <input type="range" id="roiLeads" min="20" max="2000" step="20" value="180" />
+          </div>
+        </div>
+
+        <div class="roi-results">
+          <div class="roi-stat roi-stat--primary">
+            <small>Est. Annual Cost Saved (70% automated)</small>
+            <strong id="roiSaved">$40,768</strong>
+          </div>
+          <div class="roi-stat">
+            <small>Hours Reclaimed / Year</small>
+            <strong id="roiReclaimed">1,165 hrs</strong>
+          </div>
+          <div class="roi-stat">
+            <small>Pilot Payback Period (est.)</small>
+            <strong id="roiPayback">22 Days</strong>
+          </div>
+          <button type="button" class="btn btn--primary btn--full magnetic" data-open-audit>Book Audit With These Numbers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / PRICING TIERS -->
     <section id="pricing" class="section section--surface">
       <div class="container">
         <div class="pricing-head">
           <div>
-            <p class="eyebrow">04 / Engagement Model</p>
+            <p class="eyebrow">04 / Engagement Ladder</p>
             <h2 class="section-heading">Start Low-Risk. Scale Fast.</h2>
           </div>
-          <div class="billing-toggle" role="group" aria-label="Billing cycle">
+          <div class="billing-toggle" id="billingToggle" data-mode="monthly" role="group" aria-label="Billing cycle">
+            <span class="toggle-thumb" aria-hidden="true"></span>
             <button type="button" class="toggle-btn is-active" data-billing="monthly">Standard</button>
-            <button type="button" class="toggle-btn" data-billing="annual">Retainer (-20%)</button>
+            <button type="button" class="toggle-btn" data-billing="annual">Retainer −20%</button>
           </div>
         </div>
 
-        <div class="tiers-grid reveal">
+        <div class="tiers-grid" data-reveal>
           <article class="panel tier-card tilt-card">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <span class="tag">Tier 01</span>
             <h3>Paid Pilot / Audit</h3>
-            <p class="tier-price" data-monthly="$500 – $2,500" data-annual="$400 – $2,000">$500 – $2,500</p>
+            <p class="tier-price" data-min-m="500" data-max-m="2500" data-min-a="400" data-max-a="2000" data-suffix="">$500 – $2,500</p>
             <p class="tier-meta">7–14 days · Fixed scope</p>
             <ul class="wf-list">
               <li>API &amp; tool access verification</li>
               <li>Working narrow workflow prototype</li>
-              <li>Clear ROI &amp; automation roadmap</li>
+              <li>Hard-dollar ROI &amp; rollout roadmap</li>
             </ul>
-            <a href="#contact" class="btn btn--secondary btn--full">Start a Pilot</a>
+            <button type="button" class="btn btn--secondary btn--full" data-open-audit>Start a Pilot</button>
           </article>
 
           <article class="panel tier-card tier-card--featured tilt-card">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <span class="tag">Most Popular</span>
             <h3>Core Production Build</h3>
-            <p class="tier-price" data-monthly="$3,000 – $12,000" data-annual="$2,400 – $9,600">$3,000 – $12,000</p>
+            <p class="tier-price" data-min-m="3000" data-max-m="12000" data-min-a="2400" data-max-a="9600" data-suffix="">$3,000 – $12,000</p>
             <p class="tier-meta">3–6 weeks · Full handoff</p>
             <ul class="wf-list">
               <li>Hardened n8n + AI workflow engine</li>
-              <li>Error queues &amp; retry logic</li>
+              <li>Error queues, retries &amp; HITL review</li>
               <li>SOP documentation &amp; team training</li>
             </ul>
-            <a href="#contact" class="btn btn--primary btn--full">Book Build Call</a>
+            <button type="button" class="btn btn--primary btn--full" data-open-audit>Book Build Call</button>
           </article>
 
           <article class="panel tier-card tilt-card">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <span class="tag">Tier 03</span>
             <h3>Monitoring &amp; Care</h3>
-            <p class="tier-price" data-monthly="$500 – $2,000/mo" data-annual="$400 – $1,600/mo">$500 – $2,000/mo</p>
+            <p class="tier-price" data-min-m="500" data-max-m="2000" data-min-a="400" data-max-a="1600" data-suffix="/mo">$500 – $2,000/mo</p>
             <p class="tier-meta">Ongoing SLA</p>
             <ul class="wf-list">
               <li>Uptime &amp; error-queue monitoring</li>
-              <li>API &amp; model updates handled</li>
-              <li>Priority monthly workflow tweaks</li>
+              <li>API, webhook &amp; model drift fixes</li>
+              <li>Priority monthly workflow expansions</li>
             </ul>
-            <a href="#contact" class="btn btn--secondary btn--full">Discuss Retainer</a>
+            <button type="button" class="btn btn--secondary btn--full" data-open-audit>Discuss Retainer</button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 05 / Contact Form (Ready for n8n Webhook) -->
+    <!-- 05 / SOCIALS HUB & CONTACT -->
     <section id="contact" class="section container">
-      <div class="panel contact-box reveal">
-        <div class="contact-head">
-          <p class="eyebrow">05 / Get Started</p>
-          <h2 class="section-heading">Book Your Free Workflow Audit</h2>
-          <p class="section-subcopy">Tell me what manual task slows your team down. I'll reply with a clear automation blueprint.</p>
-        </div>
+      <p class="eyebrow">05 / Connect Everywhere</p>
+      <h2 class="section-heading">All Channels. One Click.</h2>
+      <p class="section-subcopy">Follow my builds, watch full n8n teardowns, or message me directly on any platform below.</p>
+
+      <div class="social-grid" data-reveal>
+        <a class="panel social-card tilt-card" data-social="whatsapp" href="https://wa.me/919296161869" target="_blank" rel="noopener noreferrer">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="social-icon">💬</span>
+          <div><strong>WhatsApp Business</strong><span class="social-handle">+91 92961 61869</span></div>
+        </a>
+        <a class="panel social-card tilt-card" data-social="linkedin" href="https://www.linkedin.com/in/aarav-fintech-892055457" target="_blank" rel="noopener noreferrer">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="social-icon">in</span>
+          <div><strong>LinkedIn</strong><span class="social-handle">aarav-fintech</span></div>
+        </a>
+        <a class="panel social-card tilt-card" data-social="youtube" href="https://www.youtube.com/@AaravFintech" target="_blank" rel="noopener noreferrer">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="social-icon">▶</span>
+          <div><strong>YouTube</strong><span class="social-handle">@AaravFintech</span></div>
+        </a>
+        <a class="panel social-card tilt-card" data-social="instagram" href="https://instagram.com/aarav_b2b.growth" target="_blank" rel="noopener noreferrer">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="social-icon">◎</span>
+          <div><strong>Instagram</strong><span class="social-handle">@aarav_b2b.growth</span></div>
+        </a>
+        <a class="panel social-card tilt-card" data-social="x" href="https://x.com/Aaravway5" target="_blank" rel="noopener noreferrer">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="social-icon">𝕏</span>
+          <div><strong>X (Twitter)</strong><span class="social-handle">@Aaravway5</span></div>
+        </a>
+        <a class="panel social-card tilt-card" data-social="email" href="mailto:aaravfintech@gmail.com">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="social-icon">✉</span>
+          <div><strong>Email</strong><span class="social-handle">aaravfintech@gmail.com</span></div>
+        </a>
+        <a class="panel social-card tilt-card" data-social="github" href="https://github.com/aaravcode-001" target="_blank" rel="noopener noreferrer">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="social-icon">&lt;/&gt;</span>
+          <div><strong>GitHub</strong><span class="social-handle">@aaravcode-001</span></div>
+        </a>
+      </div>
+
+      <div class="panel contact-box" data-reveal>
+        <p class="eyebrow">Direct Inquiry</p>
+        <h3 class="section-heading" style="font-size:clamp(1.55rem,2.6vw,2.2rem);">Send Your Workflow Brief</h3>
+        <p class="section-subcopy" style="margin-bottom:1.5rem;">Tell me what slows your team down. I'll reply with a clear automation blueprint and pilot quote.</p>
 
         <form id="contactForm" class="contact-form" novalidate>
-          <!-- Honeypot field for spam protection -->
           <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-row">
-            <label>
-              Your Name
-              <input type="text" name="name" placeholder="Alex Rivera" required />
-            </label>
-            <label>
-              Business Email
-              <input type="email" name="email" placeholder="alex@company.com" required />
-            </label>
+            <label class="field">Your Name<input type="text" name="name" placeholder="Alex Rivera" required /></label>
+            <label class="field">Business Email<input type="email" name="email" placeholder="alex@company.com" required /></label>
           </div>
-          <label>
-            WhatsApp / Phone (optional)
-            <input type="tel" name="phone" placeholder="+91 92961 61869" />
-          </label>
-          <label>
-            What would you like to automate?
-            <textarea name="message" rows="4" placeholder="Example: Capture website leads, log them in our CRM, and send an instant WhatsApp follow-up..." required></textarea>
-          </label>
+          <label class="field">WhatsApp / Phone (optional)<input type="tel" name="phone" placeholder="+91 92961 61869" /></label>
+          <label class="field">What would you like to automate?<textarea name="message" rows="4" placeholder="Example: Route website leads to CRM and send an instant WhatsApp follow-up..." required></textarea></label>
           <div class="form-actions">
             <button type="submit" class="btn btn--primary magnetic">Send Automation Inquiry</button>
             <a href="https://wa.me/919296161869" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Chat on WhatsApp</a>
@@ -346,11 +603,82 @@
       <div class="footer-links">
         <a href="mailto:aaravfintech@gmail.com">aaravfintech@gmail.com</a>
         <a href="https://wa.me/919296161869" target="_blank" rel="noopener noreferrer">+91 92961 61869</a>
+        <a href="https://x.com/Aaravway5" target="_blank" rel="noopener noreferrer">@Aaravway5</a>
         <a href="#hero">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=2.0"></script>
+  <!-- Fullscreen Gallery Lightbox (omit src until JS sets it!) -->
+  <div class="modal-backdrop" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Gallery inspector" hidden>
+    <div class="panel lightbox-box">
+      <button type="button" class="lightbox-close" id="lbClose" aria-label="Close lightbox">×</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" alt="" width="1280" height="720" />
+        <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
+        <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next image">›</button>
+      </div>
+      <div class="lb-meta">
+        <div>
+          <span class="tag" id="lbBadge">System</span>
+          <h3 id="lbTitle"></h3>
+          <p id="lbDesc"></p>
+        </div>
+        <button type="button" class="btn btn--primary" id="lbRequestBtn">Request Similar Build</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frictionless Audit Booking Modal (No login wall) -->
+  <div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true" aria-label="Book free workflow audit" hidden>
+    <div class="panel modal-box">
+      <button type="button" class="modal-close" id="auditClose" aria-label="Close modal">×</button>
+
+      <div id="auditFormView">
+        <p class="eyebrow">Free Workflow Audit</p>
+        <h3 class="section-heading" style="font-size:1.65rem; margin-bottom:0.4rem;">Claim Your Audit Pass</h3>
+        <p class="section-subcopy" style="margin-bottom:1.25rem; font-size:0.9rem;">No login required. Submit your brief to generate your instant pass ID.</p>
+
+        <form id="auditForm" class="modal-form" novalidate>
+          <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form-row">
+            <label class="field">Your Name<input type="text" name="name" id="auditName" placeholder="Alex Rivera" required /></label>
+            <label class="field">Business Email<input type="email" name="email" id="auditEmail" placeholder="alex@company.com" required /></label>
+          </div>
+          <div class="form-row">
+            <label class="field">WhatsApp / Phone<input type="tel" name="phone" id="auditPhone" placeholder="+91 92961 61869" /></label>
+            <label class="field">Preferred Date<input type="date" name="date" id="auditDate" /></label>
+          </div>
+          <label class="field">System Interest
+            <select name="system" id="auditSystem">
+              <option>Lead → WhatsApp &amp; CRM Automation</option>
+              <option>AI Qualification &amp; Calendar Booking</option>
+              <option>Invoice, PDF &amp; ERP Ops Pipeline</option>
+              <option>Scheduled Executive KPI Reporting</option>
+              <option>Custom Multi-System Build</option>
+            </select>
+          </label>
+          <label class="field">Notes / Goal<textarea name="notes" id="auditNotes" rows="3" placeholder="Briefly describe what you want to automate..."></textarea></label>
+          <button type="submit" class="btn btn--primary btn--full">Generate Audit Pass</button>
+          <p id="auditStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="auditSuccessView" class="pass-confirm" hidden>
+        <span class="tag">Confirmed</span>
+        <h3 class="section-heading" style="font-size:1.6rem;">Audit Pass Ready</h3>
+        <div class="pass-code" id="confirmedPassCode">ARV-0000</div>
+        <p class="section-subcopy" id="confirmedSummary" style="text-align:center;"></p>
+        <div class="sim-controls" style="justify-content:center;">
+          <a id="confirmedWaLink" href="https://wa.me/919296161869" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Send on WhatsApp</a>
+          <button type="button" class="btn btn--secondary" id="auditDoneBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio-engine.js?v=3.0"></script>
+  <script src="ar-engine.js?v=3.0"></script>
+  <script src="app.js?v=3.1"></script>
 </body>
 </html>
