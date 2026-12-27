@@ -9,7 +9,7 @@ const CONFIG = {
   // Replace these with your real social profile URLs:
   socials: {
     whatsapp: "https://wa.me/919296161869",
-    linkedin: "https://linkedin.com",
+    linkedin: "https://www.linkedin.com/in/aarav-fintech-892055457",
     youtube: "https://www.youtube.com/@AaravFintech",
     instagram: "https://instagram.com/aarav_b2b.growth",
     x: "https://x.com",
