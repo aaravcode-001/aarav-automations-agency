@@ -206,98 +206,98 @@
 
   /* ---------- Interactive Workflow Explorer & Live Simulator ---------- */
   const WORKFLOWS = {
-    lead: {
-      tag: "Lead Automation",
-      title: "Instant Website → WhatsApp & CRM",
-      desc: "Every form inquiry hits an n8n webhook, logs cleanly to Google Sheets or your CRM, alerts you instantly on WhatsApp & Email, and sends the prospect a personalized booking link within seconds.",
+    sync: {
+      tag: "Workflow Automation",
+      title: "End-to-End App & Data Sync",
+      desc: "Connects your inbox, spreadsheets, CRM, Notion, Slack, and WhatsApp in real time—automatically moving, cleaning, and updating data across every tool so your team never copy-pastes again.",
       list: [
-        "Webhook validation + spam honeypot protection",
-        "Instant WhatsApp Business & Gmail auto-reply",
-        "Zero lost leads with retry & error notifications",
+        "Real-time two-way syncing across your core business apps",
+        "Clean validation, deduplication & automatic retries",
+        "Instant alerts whenever an exception needs human review",
       ],
       nodes: [
-        { name: "Web Form Trigger", ms: 42 },
-        { name: "n8n Webhook + Guard", ms: 88 },
-        { name: "CRM / Sheets Upsert", ms: 164 },
-        { name: "WhatsApp + Gmail Reply", ms: 290 },
+        { name: "App Event / Trigger", ms: 40 },
+        { name: "n8n Orchestrator", ms: 86 },
+        { name: "Transform & Dedupe", ms: 142 },
+        { name: "CRM · Notion · Sheets", ms: 248 },
       ],
       payload: {
-        event: "lead.created",
-        source: "aarav-automations-site",
-        lead: { name: "Alex Rivera", email: "alex@apexlogistics.io", phone: "+1555014829" },
-        routing: { crm_row: 142, whatsapp_sent: true, sla_ms: 584 },
+        event: "workflow.synced",
+        source: "aarav-automations-engine",
+        apps_connected: ["gmail", "slack", "notion", "sheets", "crm"],
+        result: { records_synced: 24, duplicates_skipped: 2, time_saved_min: 45 },
       },
     },
     ai: {
-      tag: "AI Qualification",
-      title: "AI Lead Scoring & Auto-Booking",
-      desc: "Incoming emails or DMs are classified by an LLM using strict JSON schemas, scored for urgency and budget fit, replied to with a tailored draft, and routed straight onto Google Calendar & Meet.",
+      tag: "AI Agents",
+      title: "Custom AI Agents & Smart Routing",
+      desc: "Reads incoming emails, tickets, and documents using strict JSON schemas, summarizes key points, decides the right next step, and triggers downstream actions with human-in-the-loop safety.",
       list: [
-        "Schema-validated structured AI extraction",
-        "Context-aware lead scoring & priority routing",
-        "Human-in-the-loop approval for VIP deals",
+        "Schema-validated structured AI extraction & summaries",
+        "Smart triage, drafting & multi-app task routing",
+        "Human approval gates for high-impact actions",
       ],
       nodes: [
-        { name: "Inbound Email / DM", ms: 55 },
-        { name: "AI JSON Classifier", ms: 420 },
-        { name: "Fit & Urgency Gate", ms: 34 },
-        { name: "Google Meet Booking", ms: 210 },
+        { name: "Email / Doc / Message", ms: 55 },
+        { name: "AI JSON Agent", ms: 420 },
+        { name: "Policy & Approval Gate", ms: 34 },
+        { name: "Draft · Task · Update", ms: 190 },
       ],
       payload: {
-        event: "lead.qualified",
+        event: "agent.completed",
         model: "gemini-structured-v2",
-        score: 92,
-        intent: "high_priority_pilot",
-        calendar: { slot: "2026-12-29T16:00:00+05:30", meet_created: true },
+        category: "client_onboarding",
+        confidence: 0.96,
+        actions: { summary_sent: true, tasks_created: 4, review_required: false },
       },
     },
     ops: {
-      tag: "Operations",
-      title: "Document & Invoice Pipelines",
-      desc: "Extracts line items from PDFs, invoices, and orders automatically, verifies math deterministically in code before writes, and pushes approved records to your ERP or accounting suite.",
+      tag: "Docs & Ops",
+      title: "Document, Onboarding & Ops Pipelines",
+      desc: "Automates client onboarding, PDF parsing, invoice extraction, and back-office checklists—verifying every number deterministically in code before pushing clean records to your ERP or database.",
       list: [
         "Deterministic validation before any DB/ERP write",
-        "Full audit trail & Slack/WhatsApp exception alerts",
-        "Replaces hours of manual spreadsheet entry",
+        "Zero-touch onboarding folders, contracts & alerts",
+        "Replaces hours of repetitive manual back-office work",
       ],
       nodes: [
-        { name: "PDF / Email Attachment", ms: 90 },
-        { name: "Extractor + n8n Code", ms: 380 },
+        { name: "PDF / Form / Contract", ms: 90 },
+        { name: "Parser + n8n Code", ms: 365 },
         { name: "Math & Schema Check", ms: 28 },
-        { name: "ERP / Sheets Sync", ms: 195 },
+        { name: "ERP / Drive / Billing", ms: 195 },
       ],
       payload: {
-        event: "invoice.verified",
-        doc_id: "INV-2026-8812",
-        checks: { gst_match: true, duplicate: false, confidence: 0.994 },
-        action: "auto_posted_erp",
+        event: "ops.verified",
+        doc_id: "DOC-2026-8812",
+        checks: { schema_valid: true, duplicate: false, confidence: 0.994 },
+        action: "synced_to_workspace",
       },
     },
     reports: {
-      tag: "Analytics",
-      title: "Scheduled Executive Digests",
-      desc: "Pulls daily or weekly KPIs from your CRM, payments, and ad platforms, computes deltas and anomalies, and delivers a crisp executive summary to WhatsApp, Slack, or Gmail every morning.",
+      tag: "Insights",
+      title: "Automated KPI & Status Digests",
+      desc: "Pulls daily or weekly metrics from your CRM, finance, support, and ops tools, computes trends and anomalies, and delivers a crisp executive summary to WhatsApp, Slack, or Gmail every morning.",
       list: [
         "Reliable cron scheduling inside n8n",
-        "Clean KPI digests with anomaly alerts",
+        "Clean KPI digests with instant anomaly flags",
         "Zero Monday spreadsheet wrangling",
       ],
       nodes: [
         { name: "09:00 Cron Trigger", ms: 12 },
-        { name: "CRM + Revenue Pull", ms: 245 },
+        { name: "Multi-App Data Pull", ms: 245 },
         { name: "KPI Delta Aggregator", ms: 62 },
-        { name: "WhatsApp / Gmail Digest", ms: 180 },
+        { name: "Slack / Email / WhatsApp", ms: 180 },
       ],
       payload: {
         event: "digest.dispatched",
         window: "last_7_days",
-        metrics: { leads: 84, booked_calls: 19, response_sla_s: 38, pipeline_usd: 42500 },
-        channel: "whatsapp_business_api",
+        metrics: { workflows_run: 1420, hours_saved: 31.5, error_rate: 0.0, alerts: 0 },
+        channel: "slack_and_email",
       },
     },
   };
 
-  let activeWfKey = "lead";
+  let activeWfKey = "sync";
   let simRunning = false;
   const wfNodesEl = document.getElementById("wfNodes");
   const jsonInspector = document.getElementById("jsonInspector");
@@ -333,7 +333,7 @@
       jsonInspector.textContent = JSON.stringify(wf.payload, null, 2);
     }
   }
-  renderWorkflow("lead");
+  renderWorkflow("sync");
 
   document.querySelectorAll(".tab-btn, .iso-hotspot").forEach((el) => {
     el.addEventListener("click", () => {
@@ -394,27 +394,27 @@
   const GALLERY_ITEMS = [
     {
       src: "assets/gallery-lead-engine.jpg",
-      badge: "Lead Systems",
-      title: "Sub-60s Lead Routing Conduit",
-      desc: "High-speed webhook intake capturing web, IG, and ad leads into CRM + WhatsApp Business in under 60 seconds with full error handling.",
+      badge: "Workflow Sync",
+      title: "Zero-Touch App & Data Conduit",
+      desc: "Connects your inbox, spreadsheets, CRM, Notion, and messaging tools in real time—eliminating manual data entry across teams.",
     },
     {
       src: "assets/gallery-ai-agent.jpg",
       badge: "AI Agents",
-      title: "AI Qualification & Booking Core",
-      desc: "Structured LLM classification extracts intent, budget, and timeline, then routes qualified buyers directly to a Google Meet slot.",
+      title: "Autonomous AI Workflow Core",
+      desc: "Structured AI agents that read, classify, summarize, and trigger multi-step actions with human-in-the-loop safety.",
     },
     {
       src: "assets/gallery-ops-pipeline.jpg",
       badge: "Ops Pipelines",
-      title: "Deterministic Ops & Invoice Pipeline",
-      desc: "Extracts PDFs, invoices, and orders through strict validation gates before pushing clean records into your ERP or Google Sheets.",
+      title: "Deterministic Docs & Ops Engine",
+      desc: "Automated PDF parsing, client onboarding, billing sync, and cross-field validation without fragile spreadsheets.",
     },
     {
       src: "assets/gallery-command-center.jpg",
       badge: "Command Suite",
-      title: "Executive Automation Command Suite",
-      desc: "Daily WhatsApp & Gmail KPI digests, uptime alerts, and exception-queue dashboards engineered for B2B operations teams.",
+      title: "24/7 Operations Command Suite",
+      desc: "Centralized uptime monitoring, automated executive reports, and instant exception alerts for modern operators.",
     },
   ];
 
@@ -555,23 +555,24 @@
   const roiTeam = document.getElementById("roiTeam");
   const roiHours = document.getElementById("roiHours");
   const roiRate = document.getElementById("roiRate");
-  const roiLeads = document.getElementById("roiLeads");
+  const roiCoverage = document.getElementById("roiCoverage");
 
   function updateROI() {
     if (!roiTeam) return;
     const team = parseInt(roiTeam.value, 10);
     const hrs = parseInt(roiHours.value, 10);
     const rate = parseInt(roiRate.value, 10);
-    const leads = parseInt(roiLeads.value, 10);
+    const cov = parseInt(roiCoverage?.value || "75", 10);
 
     document.getElementById("roiTeamVal").textContent = String(team);
     document.getElementById("roiHoursVal").textContent = `${hrs} hrs`;
     document.getElementById("roiRateVal").textContent = `$${rate}/hr`;
-    document.getElementById("roiLeadsVal").textContent = leads.toLocaleString();
+    const covValEl = document.getElementById("roiCoverageVal");
+    if (covValEl) covValEl.textContent = `${cov}%`;
 
     const annualHours = team * hrs * 52;
-    const reclaimed = Math.round(annualHours * 0.7);
-    const saved = Math.round(reclaimed * rate + leads * 12 * 1.8); // includes faster lead response lift
+    const reclaimed = Math.round(annualHours * (cov / 100));
+    const saved = Math.round(reclaimed * rate);
     const pilotBenchmark = 2500;
     const paybackDays = Math.max(4, Math.round((pilotBenchmark / Math.max(saved, 1)) * 365));
 
@@ -579,7 +580,7 @@
     document.getElementById("roiReclaimed").textContent = `${reclaimed.toLocaleString()} hrs`;
     document.getElementById("roiPayback").textContent = `${paybackDays} Days`;
   }
-  [roiTeam, roiHours, roiRate, roiLeads].forEach((el) => el?.addEventListener("input", updateROI));
+  [roiTeam, roiHours, roiRate, roiCoverage].forEach((el) => el?.addEventListener("input", updateROI));
   updateROI();
 
   /* ---------- Sliding Billing Toggle w/ Eased Price Counter ---------- */

@@ -19,7 +19,7 @@
     scene: localStorage.getItem(SCENE_KEY) || "rubik",
     cubeFinish: localStorage.getItem(FINISH_KEY) || "silver-white",
     paused: false,
-    heroPreset: "lead",
+    heroPreset: "core",
     pointerX: 0,
     pointerY: 0,
     scrollFrac: 0,
@@ -689,7 +689,7 @@
       explodeAmt += (targetExplode - explodeAmt) * 0.08;
 
       if (!dragging) {
-        const baseSpin = state.heroPreset === "lead" ? 0.009 : state.heroPreset === "mesh" ? 0.003 : 0.006;
+        const baseSpin = state.heroPreset === "core" ? 0.009 : state.heroPreset === "mesh" ? 0.003 : 0.006;
         vy += (baseSpin - vy) * 0.04;
         vx *= 0.95;
         rx += vx;
@@ -740,9 +740,9 @@
       });
 
       // 6 Orbiting Satellite Workflow Nodes
-      const orbitBase = (state.heroPreset === "lead" ? 1.72 : 2.02) + explodeAmt * 0.58;
+      const orbitBase = (state.heroPreset === "core" ? 1.72 : 2.02) + explodeAmt * 0.58;
       for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2 + t * (state.heroPreset === "lead" ? 0.95 : 0.48);
+        const a = (i / 6) * Math.PI * 2 + t * (state.heroPreset === "core" ? 0.95 : 0.48);
         const nx = Math.cos(a) * orbitBase;
         const ny = Math.sin(a * 2 + i) * (state.heroPreset === "mesh" ? 0.0 : 0.68);
         const nz = Math.sin(a) * orbitBase;
@@ -759,7 +759,7 @@
         hudAngle.textContent = `${deg >= 0 ? deg : deg + 360}°`;
       }
       if (hudPreset) {
-        const labels = { lead: "LEAD ENGINE", agent: "AI AGENT CORE", mesh: "PIPELINE MESH", explode: "EXPLODE VIEW" };
+        const labels = { core: "WORKFLOW CORE", agent: "AI AGENT CORE", mesh: "PIPELINE MESH", explode: "EXPLODE VIEW" };
         hudPreset.textContent = labels[state.heroPreset] || "CORE";
       }
 
@@ -854,7 +854,7 @@
       return state.paused;
     },
     setHeroPreset(preset) {
-      if (!["lead", "agent", "mesh", "explode"].includes(preset)) return;
+      if (!["core", "agent", "mesh", "explode"].includes(preset)) return;
       state.heroPreset = preset;
       document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.preset === preset));
     },
