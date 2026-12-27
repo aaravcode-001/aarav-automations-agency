@@ -11,7 +11,7 @@ const CONFIG = {
     whatsapp: "https://wa.me/919296161869",
     linkedin: "https://linkedin.com",
     youtube: "https://youtube.com",
-    instagram: "https://instagram.com",
+    instagram: "https://instagram.com/aarav_b2b.growth",
     x: "https://x.com",
     email: "mailto:aaravfintech@gmail.com",
   },
