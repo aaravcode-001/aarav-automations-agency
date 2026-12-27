@@ -8,7 +8,7 @@ const CONFIG = {
 
   // Replace these with your real social profile URLs:
   socials: {
-    whatsapp: "https://wa.me/910000000000",
+    whatsapp: "https://wa.me/919296161869",
     linkedin: "https://linkedin.com",
     youtube: "https://youtube.com",
     instagram: "https://instagram.com",
