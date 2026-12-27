@@ -20,6 +20,19 @@
       email: "mailto:aaravfintech@gmail.com",
       github: "https://github.com/aaravcode-001",
     },
+    payments: {
+      // Paste your live Dodo Payments / Razorpay / Stripe Payment Links here once KYC is approved.
+      // Leaving them blank runs Checkout in safe Sandbox Preview Mode with instant WhatsApp invoice fallback.
+      pilot:    { usd: "", inr: "" },
+      build:    { usd: "", inr: "" },
+      retainer: { usd: "", inr: "" },
+    },
+  };
+
+  const CHECKOUT_CATALOG = {
+    pilot:    { name: "Paid Workflow Pilot (7–14 Days)", usd: 500, inr: 42000, recurring: false },
+    build:    { name: "Core Production Build (Kickoff Deposit)", usd: 1500, inr: 125000, recurring: false },
+    retainer: { name: "Monitoring & Care Retainer (Monthly)", usd: 500, inr: 42000, recurring: true },
   };
 
   function sfx(type, arg) {
@@ -649,9 +662,148 @@
   auditModal?.addEventListener("click", (e) => { if (e.target === auditModal) closeAuditModal(); });
 
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeLightbox(); closeAuditModal(); }
+    if (e.key === "Escape") { closeLightbox(); closeAuditModal(); closeCheckoutModal(); }
     if (!lightbox.hidden && e.key === "ArrowLeft") showLightbox(lbIndex - 1);
     if (!lightbox.hidden && e.key === "ArrowRight") showLightbox(lbIndex + 1);
+  });
+
+  /* ---------- On-Site Checkout Modal (USD Export / INR 18% GST) ---------- */
+  const checkoutModal = document.getElementById("checkoutModal");
+  const checkoutForm = document.getElementById("checkoutForm");
+  const checkoutFormView = document.getElementById("checkoutFormView");
+  const checkoutSuccessView = document.getElementById("checkoutSuccessView");
+  const checkoutPkg = document.getElementById("checkoutPkg");
+  const sandboxBadge = document.getElementById("sandboxBadge");
+  let checkoutCurrency = "usd";
+
+  function formatMoney(amount, currency) {
+    if (currency === "inr") return `₹${Math.round(amount).toLocaleString("en-IN")}`;
+    return `$${Math.round(amount).toLocaleString("en-US")}`;
+  }
+
+  function refreshCheckoutSummary() {
+    const pkgKey = checkoutPkg?.value || "pilot";
+    const item = CHECKOUT_CATALOG[pkgKey] || CHECKOUT_CATALOG.pilot;
+    const subtotal = item[checkoutCurrency];
+    const tax = checkoutCurrency === "inr" ? Math.round(subtotal * 0.18) : 0;
+    const total = subtotal + tax;
+    const suffix = item.recurring ? "/mo" : "";
+
+    document.getElementById("osPackageName").textContent = item.name;
+    document.getElementById("osSubtotal").textContent = `${formatMoney(subtotal, checkoutCurrency)}${suffix}`;
+    document.getElementById("osTaxLabel").textContent = checkoutCurrency === "inr" ? "GST (18% India)" : "Tax (0% Export LUT)";
+    document.getElementById("osTax").textContent = formatMoney(tax, checkoutCurrency);
+    document.getElementById("osTotal").textContent = `${formatMoney(total, checkoutCurrency)}${suffix}`;
+
+    const liveUrl = CONFIG.payments?.[pkgKey]?.[checkoutCurrency] || "";
+    if (sandboxBadge) sandboxBadge.hidden = Boolean(liveUrl);
+  }
+
+  function openCheckoutModal(pkgKey = "pilot") {
+    if (!checkoutModal) return;
+    if (checkoutPkg && CHECKOUT_CATALOG[pkgKey]) checkoutPkg.value = pkgKey;
+    checkoutFormView.hidden = false;
+    checkoutSuccessView.hidden = true;
+    checkoutModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    refreshCheckoutSummary();
+    sfx("click");
+  }
+
+  function closeCheckoutModal() {
+    if (!checkoutModal || checkoutModal.hidden) return;
+    checkoutModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-open-checkout]").forEach((btn) => {
+    btn.addEventListener("click", () => openCheckoutModal(btn.dataset.openCheckout));
+  });
+  document.getElementById("checkoutClose")?.addEventListener("click", closeCheckoutModal);
+  document.getElementById("coDoneBtn")?.addEventListener("click", closeCheckoutModal);
+  checkoutModal?.addEventListener("click", (e) => { if (e.target === checkoutModal) closeCheckoutModal(); });
+  checkoutPkg?.addEventListener("change", refreshCheckoutSummary);
+
+  document.querySelectorAll(".curr-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sfx("click");
+      checkoutCurrency = btn.dataset.currency === "inr" ? "inr" : "usd";
+      document.querySelectorAll(".curr-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      refreshCheckoutSummary();
+    });
+  });
+
+  checkoutForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    checkoutForm.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+    const statusEl = document.getElementById("checkoutStatus");
+    const data = Object.fromEntries(new FormData(checkoutForm).entries());
+    if (data.website) { checkoutForm.reset(); return; }
+
+    let valid = true;
+    ["name", "email"].forEach((k) => {
+      if (!String(data[k] || "").trim()) {
+        checkoutForm.elements[k]?.classList.add("is-invalid");
+        valid = false;
+      }
+    });
+    const agreeEl = document.getElementById("coAgree");
+    if (!agreeEl?.checked) {
+      agreeEl?.closest(".checkbox-row")?.classList.add("is-invalid");
+      valid = false;
+    }
+    if (!valid) {
+      statusEl.style.color = "#fda4af";
+      statusEl.textContent = "Please complete your name, email, and agree to the Terms & Refund Policy.";
+      return;
+    }
+
+    const pkgKey = checkoutPkg.value;
+    const item = CHECKOUT_CATALOG[pkgKey] || CHECKOUT_CATALOG.pilot;
+    const subtotal = item[checkoutCurrency];
+    const tax = checkoutCurrency === "inr" ? Math.round(subtotal * 0.18) : 0;
+    const total = subtotal + tax;
+    const orderCode = `PAY-${Math.floor(1000 + Math.random() * 9000)}`;
+    const liveUrl = CONFIG.payments?.[pkgKey]?.[checkoutCurrency] || "";
+
+    if (CONFIG.n8nWebhookUrl) {
+      fetch(CONFIG.n8nWebhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "checkout.initiated",
+          orderCode,
+          pkgKey,
+          currency: checkoutCurrency.toUpperCase(),
+          subtotal,
+          tax,
+          total,
+          name: data.name,
+          email: data.email,
+          company: data.company || "",
+          phone: normalizePhone(data.phone),
+        }),
+      }).catch(() => {});
+    }
+
+    if (liveUrl) {
+      window.location.href = liveUrl;
+      return;
+    }
+
+    sfx("success");
+    const totalFmt = `${formatMoney(total, checkoutCurrency)}${item.recurring ? "/mo" : ""}`;
+    document.getElementById("coOrderCode").textContent = orderCode;
+    document.getElementById("coSummary").textContent =
+      `Order ${orderCode} for ${item.name} (${totalFmt}) is logged in Sandbox Preview. Tap below to receive an instant payment link directly on WhatsApp.`;
+    const waMsg = encodeURIComponent(
+      `Hi Aarav! Please send me the payment link for Order ${orderCode}.\nPackage: ${item.name}\nTotal: ${totalFmt} (${checkoutCurrency.toUpperCase()})\nName: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company || "-"}`
+    );
+    document.getElementById("coWaLink").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waMsg}`;
+    checkoutFormView.hidden = true;
+    checkoutSuccessView.hidden = false;
+    checkoutForm.reset();
+    refreshCheckoutSummary();
   });
 
   async function submitLead(form, statusEl, isModal) {
